@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+
+# Maven/Java
+/target/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Env
+.env
+
+# Node (if ever added)
+node_modules/
+

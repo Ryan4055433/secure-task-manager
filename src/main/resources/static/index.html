@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secure Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Roboto+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="ambient"></div>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Secure Task Manager</p>
+          <h1>Plan work. Track progress. Ship faster.</h1>
+        </div>
+        <div class="status">
+          <span id="authStatus" class="pill">Not signed in</span>
+          <button id="logoutBtn" class="ghost" type="button">Log out</button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card auth">
+          <h2>Get Started</h2>
+          <p class="muted">Create an account or sign in to manage tasks.</p>
+
+          <div class="tabs">
+            <button id="tabRegister" class="tab active" type="button">Register</button>
+            <button id="tabLogin" class="tab" type="button">Login</button>
+          </div>
+
+          <form id="registerForm" class="form">
+            <label>
+              Username
+              <input name="username" type="text" required minlength="3" maxlength="50" />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required minlength="6" maxlength="100" />
+            </label>
+            <button class="primary" type="submit">Create account</button>
+          </form>
+
+          <form id="loginForm" class="form hidden">
+            <label>
+              Username
+              <input name="username" type="text" required />
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" required />
+            </label>
+            <button class="primary" type="submit">Sign in</button>
+          </form>
+
+          <div id="authMessage" class="message"></div>
+        </div>
+
+        <div class="card tasks">
+          <div class="task-header">
+            <div>
+              <h2>Tasks</h2>
+              <p class="muted">Create, update, and complete tasks in one place.</p>
+            </div>
+            <div class="task-actions">
+              <button id="refreshBtn" class="ghost" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <form id="taskForm" class="form" autocomplete="off">
+            <label>
+              Title
+              <input name="title" type="text" required maxlength="150" />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="3" maxlength="1000"></textarea>
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option value="PENDING">Pending</option>
+                <option value="IN_PROGRESS">In progress</option>
+                <option value="COMPLETED">Completed</option>
+              </select>
+            </label>
+            <button class="primary" type="submit">Add task</button>
+          </form>
+
+          <div id="taskMessage" class="message"></div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
